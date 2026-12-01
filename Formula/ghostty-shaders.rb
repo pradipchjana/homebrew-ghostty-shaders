@@ -1,0 +1,30 @@
+class GhosttyShaders < Formula
+  desc "Keyboard-driven GLSL shader picker and preview for Ghostty"
+  homepage "https://github.com/pradipchjana/ghostty-shaders"
+  url "https://github.com/pradipchjana/ghostty-shaders.git",
+      tag: "v0.1.0",
+      revision: "7fef84b5b4839b61c3cb4f282611beeb95643bf2"
+  version "0.1.0"
+  license "MIT"
+
+  depends_on "python@3.14"
+  depends_on macos: :sonoma
+
+  def install
+    libexec.install "ghostty-shaders", "preview.py", "shader_library.py", "shader_renderer.py"
+    libexec.install "shaders"
+    (bin/"ghostty-shaders").write_exec_script(
+      "#{Formula['python@3.14'].opt_bin}/python3.14 #{libexec}/ghostty-shaders"
+    )
+  end
+
+  def caveats
+    "Ghostty must be installed separately. Run this command inside Ghostty."
+  end
+
+  test do
+    output = shell_output("#{bin}/ghostty-shaders --help")
+    assert_match "Keyboard-driven shader picker", output
+    assert_match "--off", output
+  end
+end
