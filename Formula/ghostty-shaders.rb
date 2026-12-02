@@ -2,9 +2,9 @@ class GhosttyShaders < Formula
   desc "Keyboard-driven GLSL shader picker and preview for Ghostty"
   homepage "https://github.com/pradipchjana/ghostty-shaders"
   url "https://github.com/pradipchjana/ghostty-shaders.git",
-      tag: "v0.1.0",
-      revision: "7fef84b5b4839b61c3cb4f282611beeb95643bf2"
-  version "0.1.0"
+      tag: "v0.1.1",
+      revision: "c3210554d610513c771549ffef6051dc70dfb043"
+  version "0.1.1"
   license "MIT"
 
   depends_on "python@3.14"
